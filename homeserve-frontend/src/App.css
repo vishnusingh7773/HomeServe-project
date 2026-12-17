@@ -1,0 +1,931 @@
+/* =========================================================
+   GLOBAL RESET
+========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+
+  background: #f5f7fb;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+
+/* =========================================================
+   COMMON LAYOUT
+========================================================= */
+
+.app-layout {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.app-header {
+  height: 70px;
+  background: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 28px;
+
+  border-bottom: 1px solid #e5e7eb;
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header-left h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-right span {
+  font-weight: 600;
+  color: #374151;
+}
+
+.header-right button {
+  border: none;
+  background: #ef4444;
+  color: white;
+
+  padding: 9px 16px;
+  border-radius: 7px;
+
+  font-weight: 600;
+}
+
+.header-right button:hover {
+  background: #dc2626;
+}
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+.mobile-menu-button {
+  display: none;
+
+  border: none;
+  background: transparent;
+
+  font-size: 25px;
+  color: #374151;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+  position: fixed;
+
+  top: 70px;
+  left: 0;
+
+  width: 240px;
+  height: calc(100vh - 70px);
+
+  background: #111827;
+
+  padding: 25px 15px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  overflow-y: auto;
+}
+
+.sidebar a {
+  color: #d1d5db;
+
+  padding: 13px 16px;
+
+  border-radius: 8px;
+
+  font-weight: 500;
+
+  transition: 0.2s;
+}
+
+.sidebar a:hover {
+  background: #1f2937;
+  color: #ffffff;
+}
+
+.sidebar a.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.main-content {
+  margin-left: 240px;
+
+  min-height: calc(100vh - 70px);
+
+  padding: 32px;
+}
+
+.main-content > div {
+  max-width: 1400px;
+  margin: auto;
+}
+
+
+/* =========================================================
+   HEADINGS
+========================================================= */
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+  color: #111827;
+}
+
+h2 {
+  color: #111827;
+}
+
+h3 {
+  color: #374151;
+}
+
+p {
+  color: #6b7280;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+button {
+  border: none;
+
+  background: #2563eb;
+  color: #ffffff;
+
+  padding: 10px 17px;
+
+  border-radius: 7px;
+
+  font-weight: 600;
+
+  transition:
+          background 0.2s,
+          transform 0.1s;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   FORMS
+========================================================= */
+
+form {
+  background: #ffffff;
+
+  padding: 25px;
+
+  border-radius: 12px;
+
+  border: 1px solid #e5e7eb;
+
+  box-shadow:
+          0 2px 8px rgba(0, 0, 0, 0.04);
+
+  max-width: 700px;
+}
+
+label {
+  display: block;
+
+  margin-bottom: 6px;
+
+  font-weight: 600;
+
+  color: #374151;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+
+  padding: 11px 13px;
+
+  border: 1px solid #d1d5db;
+
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  color: #111827;
+
+  outline: none;
+
+  transition: 0.2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #2563eb;
+
+  box-shadow:
+          0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+textarea {
+  resize: vertical;
+}
+
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.card {
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 12px;
+
+  padding: 22px;
+
+  box-shadow:
+          0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+
+/* =========================================================
+   STAT CARDS
+========================================================= */
+
+section {
+  margin-top: 25px;
+}
+
+section > .stat-card,
+.stat-card {
+  display: inline-block;
+
+  min-width: 200px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 12px;
+
+  padding: 22px;
+
+  margin-right: 15px;
+
+  margin-bottom: 15px;
+
+  box-shadow:
+          0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.stat-card h3 {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.stat-card p,
+.stat-card strong {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+}
+
+
+/* =========================================================
+   SERVICE CARDS
+========================================================= */
+
+.service-card {
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 12px;
+
+  padding: 22px;
+
+  margin-top: 15px;
+
+  transition: 0.2s;
+
+  box-shadow:
+          0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+          0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.service-card h2 {
+  margin-bottom: 8px;
+}
+
+.service-card button {
+  margin-top: 15px;
+}
+
+
+/* =========================================================
+   BOOKING CARDS
+========================================================= */
+
+.booking-card {
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 12px;
+
+  padding: 22px;
+
+  margin-top: 15px;
+
+  box-shadow:
+          0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.booking-card h2 {
+  margin-bottom: 12px;
+}
+
+.booking-card p {
+  margin: 6px 0;
+}
+
+
+/* =========================================================
+   STATUS BADGES
+========================================================= */
+
+.status {
+  display: inline-block;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-accepted {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-progress {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-completed {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-rejected,
+.status-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+
+/* =========================================================
+   FILTER BUTTONS
+========================================================= */
+
+.filter-buttons {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin: 20px 0;
+}
+
+.filter-buttons button {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.filter-buttons button:hover {
+  background: #d1d5db;
+}
+
+
+/* =========================================================
+   NOTIFICATIONS
+========================================================= */
+
+.notification {
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 10px;
+
+  padding: 18px;
+
+  margin-top: 12px;
+
+  box-shadow:
+          0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.notification.unread {
+  border-left: 4px solid #2563eb;
+}
+
+.notification h3 {
+  margin-bottom: 5px;
+}
+
+
+/* =========================================================
+   TABLES
+========================================================= */
+
+table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  background: #ffffff;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 14px;
+
+  text-align: left;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  background: #f9fafb;
+
+  font-weight: 700;
+
+  color: #374151;
+}
+
+tr:hover td {
+  background: #f9fafb;
+}
+
+
+/* =========================================================
+   SEARCH / FILTER AREA
+========================================================= */
+
+.search-filter {
+  display: flex;
+
+  gap: 12px;
+
+  margin: 25px 0;
+}
+
+.search-filter input {
+  max-width: 450px;
+}
+
+.search-filter select {
+  max-width: 220px;
+}
+
+
+/* =========================================================
+   AUTH PAGES
+========================================================= */
+
+.auth-container {
+  min-height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 25px;
+
+  background: #f5f7fb;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+
+  background: #ffffff;
+
+  padding: 35px;
+
+  border-radius: 14px;
+
+  border: 1px solid #e5e7eb;
+
+  box-shadow:
+          0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   EMPTY STATES
+========================================================= */
+
+.empty-state {
+  background: #ffffff;
+
+  border: 1px dashed #d1d5db;
+
+  border-radius: 12px;
+
+  padding: 40px;
+
+  text-align: center;
+
+  margin-top: 20px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .sidebar {
+    width: 210px;
+  }
+
+  .main-content {
+    margin-left: 210px;
+    padding: 25px;
+  }
+
+}
+
+
+@media (max-width: 700px) {
+
+  .app-header {
+    padding: 0 15px;
+  }
+
+  .mobile-menu-button {
+    display: block;
+  }
+
+  .sidebar {
+    left: -250px;
+
+    width: 240px;
+
+    transition: left 0.25s;
+
+    z-index: 99;
+  }
+
+  .sidebar.sidebar-open {
+    left: 0;
+  }
+
+  .main-content {
+    margin-left: 0;
+
+    padding: 20px 15px;
+  }
+
+  .header-right span {
+    display: none;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .search-filter {
+    flex-direction: column;
+  }
+
+  .search-filter input,
+  .search-filter select {
+    max-width: none;
+  }
+
+  form {
+    padding: 20px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 450px) {
+
+  .app-header {
+    height: 60px;
+  }
+
+  .sidebar {
+    top: 60px;
+
+    height: calc(100vh - 60px);
+  }
+
+  .main-content {
+    padding: 15px;
+  }
+
+  .header-left h2 {
+    font-size: 19px;
+  }
+
+  .header-right button {
+    padding: 8px 11px;
+  }
+
+  button {
+    padding: 9px 13px;
+  }
+
+}
+
+/* =========================================================
+   STAT CARD
+========================================================= */
+
+.stat-card {
+  display: inline-block;
+  vertical-align: top;
+
+  min-width: 210px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 12px;
+
+  padding: 22px;
+
+  margin-right: 15px;
+  margin-bottom: 15px;
+
+  box-shadow:
+          0 2px 8px rgba(0, 0, 0, 0.04);
+
+  transition: 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+          0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card h3 {
+  margin: 0 0 8px;
+
+  font-size: 14px;
+
+  color: #6b7280;
+}
+
+.stat-value {
+  margin: 0;
+
+  font-size: 30px;
+
+  font-weight: 700;
+
+  color: #111827;
+}
+
+
+/* =========================================================
+   SERVICE CARD
+========================================================= */
+
+.service-card {
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 12px;
+
+  padding: 22px;
+
+  margin-bottom: 18px;
+
+  box-shadow:
+          0 2px 8px rgba(0, 0, 0, 0.04);
+
+  transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+          0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.service-card h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+
+  font-size: 21px;
+
+  color: #111827;
+}
+
+.service-card-content > p {
+  margin-bottom: 15px;
+}
+
+.service-info {
+  display: flex;
+
+  gap: 30px;
+
+  flex-wrap: wrap;
+}
+
+.service-info p {
+  margin: 4px 0;
+}
+
+.service-actions {
+  display: flex;
+
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+.service-actions button:first-child {
+  background: #ffffff;
+
+  color: #2563eb;
+
+  border: 1px solid #2563eb;
+}
+
+.service-actions button:first-child:hover {
+  background: #eff6ff;
+}
+
+.service-actions button:last-child {
+  background: #2563eb;
+
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   MOBILE SERVICE CARD
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .stat-card {
+    display: block;
+
+    width: 100%;
+
+    margin-right: 0;
+  }
+
+  .service-info {
+    flex-direction: column;
+
+    gap: 4px;
+  }
+
+  .service-actions {
+    flex-direction: column;
+  }
+
+  .service-actions button {
+    width: 100%;
+  }
+
+}

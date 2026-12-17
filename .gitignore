@@ -1,0 +1,22 @@
+
+# Frontend
+homeserve-frontend/node_modules/
+homeserve-frontend/dist/
+homeserve-frontend/.next/
+
+# Backend
+homeserve-backend/target/
+
+# Environment files
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+
+# IDE
+.idea/
+.vscode/
+
+# Java
+*.class

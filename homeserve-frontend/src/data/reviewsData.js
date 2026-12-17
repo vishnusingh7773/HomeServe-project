@@ -1,0 +1,43 @@
+export const reviewsData = [
+    {
+        id: 1,
+        bookingId: 4,
+        customerId: 104,
+        customerName: "Neha Sharma",
+        providerId: 203,
+        providerName: "QuickFix Plumbing",
+        serviceId: 3,
+        serviceName: "Plumbing",
+        rating: 5,
+        comment: "Excellent service. The plumber arrived on time and fixed the leakage quickly.",
+        date: "2026-08-21",
+    },
+
+    {
+        id: 2,
+        bookingId: 5,
+        customerId: 105,
+        customerName: "Rohit Kumar",
+        providerId: 201,
+        providerName: "CleanPro Services",
+        serviceId: 1,
+        serviceName: "Home Cleaning",
+        rating: 4,
+        comment: "Good cleaning service and professional staff.",
+        date: "2026-08-22",
+    },
+
+    {
+        id: 3,
+        bookingId: 6,
+        customerId: 106,
+        customerName: "Anjali Singh",
+        providerId: 202,
+        providerName: "CoolCare Experts",
+        serviceId: 2,
+        serviceName: "AC Repair",
+        rating: 5,
+        comment: "Very professional and solved the AC problem quickly.",
+        date: "2026-08-23",
+    },
+];
